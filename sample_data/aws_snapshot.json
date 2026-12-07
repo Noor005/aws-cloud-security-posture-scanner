@@ -1,0 +1,48 @@
+{
+  "region": "us-east-2",
+  "s3_buckets": [
+    {
+      "name": "secure-example-bucket",
+      "public_access_block": true,
+      "encryption": true,
+      "versioning": "Enabled"
+    },
+    {
+      "name": "risky-example-bucket",
+      "public_access_block": false,
+      "encryption": false,
+      "versioning": "Disabled"
+    }
+  ],
+  "security_groups": [
+    {
+      "group_id": "sg-public-admin",
+      "group_name": "public-admin",
+      "ip_permissions": [
+        {
+          "protocol": "tcp",
+          "from_port": 22,
+          "to_port": 22,
+          "cidr": "0.0.0.0/0"
+        }
+      ]
+    },
+    {
+      "group_id": "sg-private-app",
+      "group_name": "private-app",
+      "ip_permissions": [
+        {
+          "protocol": "tcp",
+          "from_port": 443,
+          "to_port": 443,
+          "cidr": "10.0.0.0/16"
+        }
+      ]
+    }
+  ],
+  "cloudtrail": {
+    "enabled": false,
+    "multi_region": false,
+    "log_file_validation": false
+  }
+}
