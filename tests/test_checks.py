@@ -2,8 +2,10 @@ import unittest
 
 from src.aws_posture_scanner.checks import (
     check_cloudtrail,
+    check_ebs_volumes,
     check_s3_buckets,
     check_security_groups,
+
 )
 
 
@@ -91,3 +93,23 @@ class CloudTrailChecksTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+class EBSVolumeChecksTest(unittest.TestCase):
+
+    def test_unencrypted_volume_creates_high_finding(self):
+        snapshot = {
+            "ebs_volumes": [
+                {
+                    "volume_id": "vol-unencrypted-test",
+                    "encrypted": False,
+                }
+            ]
+        }
+
+        findings = check_ebs_volumes(snapshot)
+
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0]["severity"], "HIGH")
+        self.assertEqual(
+            findings[0]["issue"],
+            "EBS volume is not encrypted",
+        )

@@ -101,3 +101,23 @@ def check_cloudtrail(snapshot):
         )
 
     return findings
+def check_ebs_volumes(snapshot):
+    """Return findings for unencrypted EBS volumes."""
+
+    findings = []
+
+    for volume in snapshot.get("ebs_volumes", []):
+        if not volume.get("encrypted", False):
+            findings.append(
+                {
+                    "severity": "HIGH",
+                    "resource": volume["volume_id"],
+                    "issue": "EBS volume is not encrypted",
+                    "remediation": (
+                        "Create an encrypted snapshot and replace the "
+                        "unencrypted volume."
+                    ),
+                }
+            )
+
+    return findings

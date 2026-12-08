@@ -40,9 +40,19 @@
       ]
     }
   ],
-  "cloudtrail": {
+    "cloudtrail": {
     "enabled": false,
     "multi_region": false,
     "log_file_validation": false
-  }
+  },
+  "ebs_volumes": [
+    {
+      "volume_id": "vol-encrypted-example",
+      "encrypted": true
+    },
+    {
+      "volume_id": "vol-unencrypted-example",
+      "encrypted": false
+    }
+  ]
 }

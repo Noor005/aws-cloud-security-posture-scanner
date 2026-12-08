@@ -3,6 +3,7 @@ from pathlib import Path
 
 from src.aws_posture_scanner.checks import (
     check_cloudtrail,
+    check_ebs_volumes,
     check_s3_buckets,
     check_security_groups,
 )
@@ -15,6 +16,8 @@ def main():
     findings = check_s3_buckets(snapshot)
 
     findings.extend(check_security_groups(snapshot))
+
+    findings.extend(check_ebs_volumes(snapshot))
 
     findings.extend(check_cloudtrail(snapshot))
 
