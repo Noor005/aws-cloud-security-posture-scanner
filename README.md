@@ -93,6 +93,5 @@ Fix: Create an encrypted snapshot and replace the unencrypted volume.
 - Findings are written locally to an ignored `reports/` directory.
 - GitHub Actions automatically checks syntax, runs tests, and executes the sample scan.
 
-## Future improvement
-
-Add a read-only Boto3 collector that gathers live AWS configuration data using least-privilege permissions and passes the normalized results to the existing detection engine.
+## Extensible design
+The detection engine is separated from data collection so it can support additional input sources, including a read-only Boto3 collector using least-privilege AWS permissions.
